@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Логический бой</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>📘 Логический бой</h1>
+      <p>2D Морской бой: школа и вузы, классические правила + математическое оружие</p>
+      <div class="academic-line">
+        <span class="badge">🏫 Школа</span>
+        <span class="badge">🎓 Университет</span>
+        <span class="badge">🧠 Логика</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <div class="row">
+          <label for="playerName">Имя игрока:</label>
+          <input id="playerName" value="Ученик" maxlength="30" />
+          <label for="levelSelect">Уровень:</label>
+          <select id="levelSelect">
+            <option value="7">7 класс</option>
+            <option value="8">8 класс</option>
+            <option value="9">9 класс</option>
+            <option value="10">10 класс</option>
+            <option value="11" selected>11 класс</option>
+            <option value="101">1 курс</option>
+            <option value="102">2 курс</option>
+            <option value="103">3 курс</option>
+            <option value="104">4 курс</option>
+          </select>
+          <label for="difficultySelect">Сложность ИИ:</label>
+          <select id="difficultySelect">
+            <option value="school">Школьник</option>
+            <option value="olymp" selected>Олимпиадник</option>
+            <option value="prof">Профессор</option>
+          </select>
+        </div>
+        <div class="row">
+          <button id="randomizeBtn">Случайно расставить мои корабли</button>
+          <button id="autoFinishBtn">Дорасставить остаток</button>
+          <button id="rotateBtn">Повернуть корабль (R)</button>
+          <button id="clearBtn">Очистить мое поле</button>
+          <button id="startBtn">Начать бой</button>
+        </div>
+        <div class="row stats-row">
+          <span id="aiMood" class="badge">🤖 ИИ: анализирует</span>
+          <span id="playerRank" class="badge">📚 Ранг: 11 класс</span>
+          <span id="campaignBadge" class="badge">🏆 Кампания: 0/9</span>
+        </div>
+        <div id="placementInfo" class="subtle-text"></div>
+        <div class="row">
+          <strong>Статус:</strong>
+          <span id="statusText">Поставьте корабли вручную или нажмите случайную расстановку.</span>
+        </div>
+      </section>
+
+      <section class="battle">
+        <div>
+          <h2>Мое поле (10x10)</h2>
+          <div id="playerBoard" class="board"></div>
+        </div>
+        <div>
+          <h2>Поле ИИ (10x10)</h2>
+          <div id="enemyBoard" class="board"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3>Оружие (через математику)</h3>
+        <p>Чем сильнее оружие, тем сложнее пример.</p>
+        <div class="weapons">
+          <button class="weapon-btn" data-weapon="single">Обычный выстрел (бесплатно)</button>
+          <button class="weapon-btn" data-weapon="radar">Радар (легкий пример)</button>
+          <button class="weapon-btn" data-weapon="cross">Залп "Крест" (средний пример)</button>
+          <button class="weapon-btn" data-weapon="nuke">Атомная бомба 3x3 (сложный пример)</button>
+          <button class="weapon-btn" data-weapon="smart">Умная торпеда (очень сложный пример)</button>
+          <button class="weapon-btn" data-weapon="timebomb">Секретное оружие: Взрыв поля</button>
+        </div>
+        <div id="weaponInfo"></div>
+      </section>
+
+      <section class="panel">
+        <h3>Таблица лидеров</h3>
+        <button id="refreshLeaderboardBtn">Обновить</button>
+        <div id="leaderboard"></div>
+      </section>
+
+      <section class="panel">
+        <h3>Кампания: школа и вузы</h3>
+        <p class="subtle-text">Побеждайте на уровнях, собирайте звезды и получайте награды.</p>
+        <div id="campaignProgress"></div>
+        <div id="rewardList" class="reward-list"></div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
